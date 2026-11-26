@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ShieldCheck, Lock, User, Eye, EyeOff, LogIn, Sparkles, CheckCircle2, Zap, Users, AlertCircle, X, Activity } from 'lucide-react';
+import { ShieldCheck, Lock, User, Eye, EyeOff, LogIn, AlertCircle, X, Activity } from 'lucide-react';
 import { SimetriLogo } from './SimetriLogo';
-import { UserAccount, SystemRole } from '../types';
+import { UserAccount } from '../types';
 import plnProcessBg from '../assets/images/pln_business_process_1785493427018.jpg';
 
 interface LoginModalProps {
@@ -22,7 +22,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [selectedRolePreview, setSelectedRolePreview] = useState<SystemRole | null>(null);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,32 +47,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     }
 
     onLoginSuccess(foundUser);
-  };
-
-  const handleQuickDemoLogin = (role: SystemRole) => {
-    const demoUser = userAccounts.find((u) => u.role === role);
-    if (demoUser) {
-      setUsername(demoUser.username);
-      setPassword(demoUser.password || `${role.toLowerCase()}123`);
-      onLoginSuccess(demoUser);
-    }
-  };
-
-  const getRoleDescription = (role: SystemRole) => {
-    switch (role) {
-      case 'Admin':
-        return 'Akses Penuh Seluruh Menu & Manajemen User';
-      case 'Yantek':
-        return 'Menu Upload Gangguan APP & Sub-Menu Input kWh Gangguan';
-      case 'Billman':
-        return 'Menu Upload Gangguan APP & Sub-Menu Input kWh Gangguan';
-      case 'Yanbung':
-        return 'Menu Penyelesaian P2TL & Sub-Menu Input Ganti Meter';
-      case 'Gamet':
-        return 'Menu Ganti kWh Meter Pra-Pasca (Gamet)';
-      default:
-        return '';
-    }
   };
 
   return (
@@ -212,38 +185,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               <LogIn className="w-4 h-4 text-slate-950" /> Masuk
             </motion.button>
           </form>
-
-          {/* Quick Role Tester / Demo Accounts Section */}
-          <div className="pt-3 sm:pt-4 border-t border-slate-800/80 space-y-2.5 sm:space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Uji Login Langsung (5 Role Pengguna):
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
-              {(['Admin', 'Yantek', 'Billman', 'Yanbung', 'Gamet'] as SystemRole[]).map((r) => (
-                <motion.button
-                  whileHover={{ scale: 1.02, translateY: -1 }}
-                  whileTap={{ scale: 0.97 }}
-                  key={r}
-                  type="button"
-                  onClick={() => handleQuickDemoLogin(r)}
-                  className="p-2 sm:p-2.5 bg-slate-950/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 rounded-xl text-left transition group cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-cyan-300 group-hover:text-cyan-200">{r}</span>
-                    <span className="text-[9px] font-mono bg-slate-800 text-slate-400 group-hover:bg-cyan-950 group-hover:text-cyan-300 px-1 py-0.5 rounded">
-                      Demo
-                    </span>
-                  </div>
-                  <span className="text-[10px] text-slate-400 block truncate mt-0.5 font-medium">
-                    {getRoleDescription(r)}
-                  </span>
-                </motion.button>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Footer */}
